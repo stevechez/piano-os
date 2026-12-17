@@ -17,7 +17,7 @@ export function Hero() {
           <div>
             <div className="inline-flex items-center gap-2 rounded-full border border-border/80 bg-secondary/60 px-3.5 py-1.5 text-xs font-medium tracking-wide text-muted-foreground">
               <span className="h-1.5 w-1.5 rounded-full bg-gold" />
-              A new way to learn piano
+              For adult beginners — no sheet music required
             </div>
 
             <h1 className="mt-7 font-serif text-5xl leading-[1.08] font-medium tracking-tight text-balance md:text-6xl lg:text-7xl">
@@ -46,7 +46,7 @@ export function Hero() {
           </div>
 
           <div className="relative rounded-3xl border border-border/80 bg-card/60 p-9 backdrop-blur-sm">
-            <div className="text-xs font-medium tracking-[0.14em] text-muted-foreground uppercase">
+            <div className="text-xs font-medium tracking-[0.14em] text-foreground/75 uppercase">
               See music differently
             </div>
 
@@ -60,7 +60,7 @@ export function Hero() {
                       "relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-full border " +
                       (i === flow.length - 1
                         ? "border-gold/50 bg-gold/15 text-gold"
-                        : "border-border bg-secondary text-muted-foreground")
+                        : "border-white/15 bg-secondary text-foreground/80")
                     }
                   >
                     <Icon className="h-5 w-5" strokeWidth={1.75} />

@@ -29,7 +29,6 @@ export function MajorOrMinorEarInteraction({ onComplete }: LessonInteractionProp
 
   useEffect(() => {
     playChord(chord.notes);
-    setFeedback(null);
     // Only the round should retrigger the mystery chord, not every re-render.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [roundIndex]);
@@ -41,6 +40,7 @@ export function MajorOrMinorEarInteraction({ onComplete }: LessonInteractionProp
         if (roundIndex === ROUNDS.length - 1) {
           onComplete();
         } else {
+          setFeedback(null);
           setRoundIndex((i) => i + 1);
         }
       }, 900);
@@ -102,7 +102,7 @@ export function MajorOrMinorEarInteraction({ onComplete }: LessonInteractionProp
       )}
       {feedback === "correct" && (
         <p className="text-sm text-gold">
-          That's {chord.name} — you heard it correctly.
+          That&apos;s {chord.name} — you heard it correctly.
         </p>
       )}
     </div>

@@ -12,21 +12,25 @@ export async function saveLessonProgress(
   moduleId: string,
   lessonId: string
 ): Promise<void> {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  try {
+    const supabase = await createClient();
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
 
-  if (!user) return;
+    if (!user) return;
 
-  await supabase.from("learning_progress").upsert(
-    {
-      user_id: user.id,
-      module_id: moduleId,
-      lesson_id: lessonId,
-      completed: true,
-      completed_at: new Date().toISOString(),
-    },
-    { onConflict: "user_id,module_id,lesson_id" }
-  );
+    await supabase.from("learning_progress").upsert(
+      {
+        user_id: user.id,
+        module_id: moduleId,
+        lesson_id: lessonId,
+        completed: true,
+        completed_at: new Date().toISOString(),
+      },
+      { onConflict: "user_id,module_id,lesson_id" }
+    );
+  } catch {
+    // Best-effort sync; localStorage remains the source of truth if Supabase is unreachable.
+  }
 }

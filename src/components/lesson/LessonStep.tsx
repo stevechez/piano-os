@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { Check, Sparkles } from "lucide-react";
 import type { Lesson, LessonStepConfig } from "@/features/curriculum/types";
+import { TeacherVideoPreview } from "./TeacherVideoPreview";
 import { cn } from "@/lib/utils";
 
 export interface LessonStepProps {
@@ -60,6 +61,7 @@ export function LessonStep({
   const eyebrow = MOMENT_EYEBROW[moment];
   const MomentIcon = moment === "final" ? Sparkles : Check;
   const totalLessons = lessons.length;
+  const teacherVideoId = step.teacherVideoId ?? lesson.teacherVideoId;
 
   return (
     <div className="mx-auto w-full max-w-2xl px-4 py-14 sm:px-6 md:py-20">
@@ -92,12 +94,32 @@ export function LessonStep({
       </div>
 
       {/* 1. Concept */}
-      <h1 className="mt-4 font-serif text-3xl leading-[1.15] font-medium tracking-tight text-balance md:text-4xl">
-        {step.concept.heading}
-      </h1>
-      <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
-        {step.concept.body}
-      </p>
+      <div
+        className={cn(
+          "mt-4",
+          teacherVideoId &&
+            "flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between sm:gap-6"
+        )}
+      >
+        <div className={cn(teacherVideoId && "min-w-0 flex-1")}>
+          <h1 className="font-serif text-3xl leading-[1.15] font-medium tracking-tight text-balance md:text-4xl">
+            {step.concept.heading}
+          </h1>
+          <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
+            {step.concept.body}
+          </p>
+        </div>
+
+        {teacherVideoId && (
+          <div className="w-full shrink-0 sm:w-56 md:w-60">
+            <TeacherVideoPreview
+              key={teacherVideoId}
+              videoId={teacherVideoId}
+              title={lesson.title}
+            />
+          </div>
+        )}
+      </div>
 
       {/* 2 & 3. Visual + Interaction */}
       <div className="mt-10">{children}</div>

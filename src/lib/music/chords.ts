@@ -329,6 +329,20 @@ export const PROGRESSIONS: Record<string, Progression> = {
     label: "Your Verse → Your Sharpened Chorus",
     chordIds: ["cMajor", "aMinor", "fMajor", "gMajor", "fMajor", "dMajor", "g7", "cMajor"],
   },
+  // Module 29: a fourth original song -- a new verse starting on vi
+  // instead of I (a different opening than any prior song), paired with
+  // Module 28's myChorusSharpened directly (reused, not reinvented) and
+  // played with Module 27's rolling 6/8 texture.
+  myFourthVerse: {
+    id: "myFourthVerse",
+    label: "Am → F → C → G",
+    chordIds: ["aMinor", "fMajor", "cMajor", "gMajor"],
+  },
+  myFourthSong: {
+    id: "myFourthSong",
+    label: "Your Fourth Verse → Your Sharpened Chorus",
+    chordIds: ["aMinor", "fMajor", "cMajor", "gMajor", "fMajor", "dMajor", "g7", "cMajor"],
+  },
 };
 
 export function getChord(chordId: string): Chord {

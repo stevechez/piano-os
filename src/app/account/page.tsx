@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import { isActiveSubscriptionStatus } from "@/lib/auth/subscription";
 import { createPortalSession } from "@/lib/stripe/actions";
 import { getPlan, formatPrice, type PlanId } from "@/lib/stripe/pricing";
 import { cn } from "@/lib/utils";
@@ -56,7 +57,7 @@ export default async function AccountPage() {
             <span
               className={cn(
                 "inline-flex items-center rounded-full px-3 py-1 text-xs font-medium tracking-wide uppercase",
-                status === "active" || status === "trialing"
+                isActiveSubscriptionStatus(status)
                   ? "bg-gold/15 text-gold"
                   : "bg-destructive/15 text-destructive"
               )}

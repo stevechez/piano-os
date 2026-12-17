@@ -65,7 +65,6 @@ export function TempoTapInteraction({
     return () => {
       if (intervalRef.current !== null) window.clearInterval(intervalRef.current);
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [beatMs, beatsPerMeasure]);
 
   const handleTap = () => {

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
+import { isActiveSubscriptionStatus } from "@/lib/auth/subscription";
 import { LessonList } from "@/components/lesson/LessonList";
 import { ONBOARDING_ID, ONBOARDING_LESSONS } from "@/features/curriculum/onboarding";
 import { MODULES } from "@/features/curriculum/modules";
@@ -13,66 +14,84 @@ export default async function LearnPage({
   const { welcome } = await searchParams;
   const justPurchased = welcome === "1";
 
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
+  let user = null;
   let displayName: string | null = null;
+  let hasActiveSubscription = false;
   let activeModule: Module | undefined;
   let nextLesson: Lesson | undefined;
   let activeCompletedCount = 0;
 
-  if (user) {
-    const [{ data: profile }, { data: progressRows }] = await Promise.all([
-      supabase
-        .from("profiles")
-        .select("display_name")
-        .eq("user_id", user.id)
-        .maybeSingle(),
-      supabase
-        .from("learning_progress")
-        .select("module_id, lesson_id")
-        .eq("user_id", user.id)
-        .in("module_id", MODULES.map((m) => m.id))
-        .eq("completed", true),
-    ]);
+  try {
+    const supabase = await createClient();
+    const {
+      data: { user: currentUser },
+    } = await supabase.auth.getUser();
+    user = currentUser;
 
-    displayName = profile?.display_name ?? null;
+    if (user) {
+      const [{ data: profile }, { data: progressRows }] = await Promise.all([
+        supabase
+          .from("profiles")
+          .select("display_name, subscription_status")
+          .eq("user_id", user.id)
+          .maybeSingle(),
+        supabase
+          .from("learning_progress")
+          .select("module_id, lesson_id")
+          .eq("user_id", user.id)
+          .in("module_id", MODULES.map((m) => m.id))
+          .eq("completed", true),
+      ]);
 
-    // Group completed lesson ids by module, then walk the modules in order
-    // and surface the first one that isn't fully done yet -- this is what
-    // makes /learn "just work" once a student finishes Module 1 and moves
-    // into Module 2, with no special-casing per module.
-    const completedByModule = new Map<string, Set<string>>();
-    for (const row of progressRows ?? []) {
-      const set = completedByModule.get(row.module_id) ?? new Set<string>();
-      set.add(row.lesson_id);
-      completedByModule.set(row.module_id, set);
-    }
-
-    for (const module of MODULES) {
-      const completedIds = completedByModule.get(module.id) ?? new Set<string>();
-      const firstIncomplete = module.lessons.find(
-        (lesson) => !completedIds.has(lesson.id)
+      displayName = profile?.display_name ?? null;
+      hasActiveSubscription = isActiveSubscriptionStatus(
+        profile?.subscription_status
       );
-      if (firstIncomplete) {
-        activeModule = module;
-        nextLesson = firstIncomplete;
-        activeCompletedCount = completedIds.size;
-        break;
+
+      if (hasActiveSubscription) {
+        // Group completed lesson ids by module, then walk the modules in order
+        // and surface the first one that isn't fully done yet -- this is what
+        // makes /learn "just work" once a student finishes Module 1 and moves
+        // into Module 2, with no special-casing per module.
+        const completedByModule = new Map<string, Set<string>>();
+        for (const row of progressRows ?? []) {
+          const set = completedByModule.get(row.module_id) ?? new Set<string>();
+          set.add(row.lesson_id);
+          completedByModule.set(row.module_id, set);
+        }
+
+        for (const mod of MODULES) {
+          const completedIds = completedByModule.get(mod.id) ?? new Set<string>();
+          const firstIncomplete = mod.lessons.find(
+            (lesson) => !completedIds.has(lesson.id)
+          );
+          if (firstIncomplete) {
+            activeModule = mod;
+            nextLesson = firstIncomplete;
+            activeCompletedCount = completedIds.size;
+            break;
+          }
+        }
+
+        if (!activeModule) {
+          // Every module is fully complete -- fall back to the last one, in
+          // review mode, rather than showing nothing.
+          activeModule = MODULES[MODULES.length - 1];
+          activeCompletedCount = activeModule.lessons.length;
+        }
       }
     }
-
-    if (!activeModule) {
-      // Every module is fully complete -- fall back to the last one, in
-      // review mode, rather than showing nothing.
-      activeModule = MODULES[MODULES.length - 1];
-      activeCompletedCount = activeModule.lessons.length;
-    }
+  } catch {
+    // Degrade gracefully to local/onboarding view if Supabase is paused or unreachable.
+    user = null;
+    hasActiveSubscription = false;
+    activeModule = undefined;
+    nextLesson = undefined;
+    activeCompletedCount = 0;
   }
 
-  const allComplete = !!user && !nextLesson;
+  const hasCurriculumAccess = !!user && hasActiveSubscription;
+  const allComplete = hasCurriculumAccess && !nextLesson;
 
   return (
     <div className="mx-auto w-full max-w-2xl px-4 py-14 sm:px-6 md:py-20">
@@ -87,7 +106,7 @@ export default async function LearnPage({
         {justPurchased ? "Welcome to PianoOS." : "Your PianoOS Journey"}
       </h1>
 
-      {user && activeModule && (
+      {hasCurriculumAccess && activeModule && (
         <div className="mt-10 rounded-3xl border border-gold/30 bg-gold/[0.05] p-7 sm:p-8">
           <span className="text-xs font-medium tracking-[0.14em] text-gold uppercase">
             Module {activeModule.index}
@@ -126,7 +145,7 @@ export default async function LearnPage({
         </div>
       )}
 
-      {user ? (
+      {hasCurriculumAccess ? (
         <div className="mt-10">
           <Link
             href={`/learn/lessons/${ONBOARDING_LESSONS[0].id}`}

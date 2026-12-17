@@ -19,6 +19,42 @@ function storageKey(moduleId: string): string {
   return `pianoos:${moduleId}-progress`;
 }
 
+function stepStorageKey(lessonId: string): string {
+  return `pianoos:lesson-step:${lessonId}`;
+}
+
+export function readSavedLessonStep(lessonId: string, stepCount: number): number {
+  if (typeof window === "undefined" || stepCount <= 1) return 0;
+
+  try {
+    const raw = window.localStorage.getItem(stepStorageKey(lessonId));
+    if (!raw) return 0;
+    const parsed = Number.parseInt(raw, 10);
+    if (!Number.isFinite(parsed) || parsed < 0) return 0;
+    return Math.min(parsed, stepCount - 1);
+  } catch {
+    return 0;
+  }
+}
+
+export function writeSavedLessonStep(lessonId: string, stepIndex: number): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.setItem(stepStorageKey(lessonId), String(stepIndex));
+  } catch {
+    // Ignore storage errors in private browsing or restricted environments.
+  }
+}
+
+export function clearSavedLessonStep(lessonId: string): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.removeItem(stepStorageKey(lessonId));
+  } catch {
+    // Ignore storage errors in private browsing or restricted environments.
+  }
+}
+
 function readProgress(moduleId: string): LessonProgressState {
   if (typeof window === "undefined") return { completedLessonIds: [] };
 
@@ -41,7 +77,11 @@ function readProgress(moduleId: string): LessonProgressState {
 
 function writeProgress(moduleId: string, state: LessonProgressState): void {
   if (typeof window === "undefined") return;
-  window.localStorage.setItem(storageKey(moduleId), JSON.stringify(state));
+  try {
+    window.localStorage.setItem(storageKey(moduleId), JSON.stringify(state));
+  } catch {
+    // Ignore storage errors in private browsing or restricted environments.
+  }
 }
 
 export function markLessonComplete(

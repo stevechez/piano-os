@@ -62,20 +62,20 @@ export function ProblemSection() {
 
           <div className="mt-8 grid overflow-hidden rounded-3xl border border-border/80 md:grid-cols-2">
             <div className="border-b border-border/80 bg-card/40 px-8 py-9 md:border-r md:border-b-0 sm:px-10">
-              <span className="text-xs font-medium tracking-[0.14em] text-muted-foreground uppercase">
+              <span className="text-xs font-medium tracking-[0.14em] text-foreground/75 uppercase">
                 Traditional approach
               </span>
-              <div className="mt-6 space-y-5 text-muted-foreground/70">
+              <div className="mt-6 space-y-5 text-muted-foreground">
                 {traditional.map(({ icon: Icon, label }, i) => (
                   <div key={label}>
                     {i > 0 && (
-                      <ArrowDown className="mb-5 ml-5 h-4 w-4 text-muted-foreground/40" />
+                      <ArrowDown className="mb-5 ml-5 h-4 w-4 text-muted-foreground/65" />
                     )}
                     <div className="flex items-center gap-4">
-                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-border/80">
+                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/15">
                         <Icon className="h-5 w-5" strokeWidth={1.5} />
                       </span>
-                      <span className="font-serif text-lg line-through decoration-muted-foreground/40">
+                      <span className="font-serif text-lg line-through decoration-muted-foreground/60">
                         {label}
                       </span>
                     </div>

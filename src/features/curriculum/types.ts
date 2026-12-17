@@ -26,6 +26,8 @@ export interface LessonStepConfig {
   concept: LessonCopy;
   /** The "aha" moment, revealed once the step's interaction is complete. */
   discovery: LessonCopy;
+  /** Optional YouTube video ID for a compact teacher preview card beside the concept. */
+  teacherVideoId?: string;
 }
 
 export interface Lesson {
@@ -34,6 +36,8 @@ export interface Lesson {
   index: number;
   title: string;
   steps: LessonStepConfig[];
+  /** Optional YouTube video ID fallback when a step doesn't specify one. */
+  teacherVideoId?: string;
 }
 
 export interface Module {

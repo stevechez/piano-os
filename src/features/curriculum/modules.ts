@@ -4938,7 +4938,182 @@ export const MODULE_28: Module = {
   ],
 };
 
-export const MODULES: Module[] = [MODULE_1, MODULE_2, MODULE_3, MODULE_4, MODULE_5, MODULE_6, MODULE_7, MODULE_8, MODULE_9, MODULE_10, MODULE_11, MODULE_12, MODULE_13, MODULE_14, MODULE_15, MODULE_16, MODULE_17, MODULE_18, MODULE_19, MODULE_20, MODULE_21, MODULE_22, MODULE_23, MODULE_24, MODULE_25, MODULE_26, MODULE_27, MODULE_28];
+export const MODULE_29_ID = "module-29";
+
+/**
+ * Module 29: Your Fourth Song. A synthesis capstone -- structurally
+ * identical to Module 7/14/25's songwriting shape, but this time
+ * combining two techniques from consecutive prior modules directly:
+ * Module 27's rolling 6/8 texture and Module 28's secondary dominant.
+ * The chorus reuses Module 28's `myChorusSharpened` outright rather
+ * than reinventing it, and the arrangement lesson uses the same
+ * rolling-arpeggio texture Module 27 introduced. Built without a
+ * Phase handoff, per docs/46 Decision 031.
+ *
+ * Needs zero new chords (aMinor, fMajor, cMajor, gMajor, dMajor, and
+ * g7 all already exist) and only two new progressions (`myFourthVerse`
+ * -- a new opening on vi, distinct from all three prior songs --  and
+ * capstone `myFourthSong`); the chorus needs no new progression at
+ * all, since it's Module 28's `myChorusSharpened` reused directly.
+ * Reuses `ChoiceInteraction`, `PlayProgressionInteraction`, and
+ * `FreePlayInteraction` exclusively -- the twenty-first module (after
+ * 4, 5, 7, 8, 9, 10, 12, 13, 14, 16, 18, 20, 21, 22, 23, 24, 25, 26,
+ * 27, and 28) needing zero new interaction primitives.
+ */
+export const MODULE_29: Module = {
+  id: MODULE_29_ID,
+  index: 29,
+  title: "Your Fourth Song",
+  subtitle: "Rolled in Six, Sharpened Home",
+  lessons: [
+    {
+      id: "choosing-your-fourth-chords",
+      index: 1,
+      title: "Choosing Your Fourth Chords",
+      steps: [
+        {
+          id: "choosing-your-fourth-chords",
+          concept: {
+            heading: "This song draws on your two most recent modules.",
+            body: "Five chords, including the secondary dominant. Try each one.",
+          },
+          discovery: {
+            heading: "That's your palette.",
+            body: "Am, F, C, G, and D — everything you'll need, all already familiar.",
+          },
+        },
+      ],
+    },
+    {
+      id: "your-fourth-verse",
+      index: 2,
+      title: "Your Fourth Verse",
+      steps: [
+        {
+          id: "your-fourth-verse",
+          concept: {
+            heading: "Put those chords in an order — your verse.",
+            body: "Play each chord yourself, in order: Am, F, C, G.",
+          },
+          discovery: {
+            heading: "A verse that opens somewhere new.",
+            body: "Your first three songs all opened on I. This one opens on vi — a quieter, more searching start.",
+          },
+        },
+      ],
+    },
+    {
+      id: "your-fourth-chorus",
+      index: 3,
+      title: "Your Fourth Chorus",
+      steps: [
+        {
+          id: "your-fourth-chorus",
+          concept: {
+            heading: "This chorus, you've already written.",
+            body: "Play Module 28's sharpened chorus again: F, D, G7, C.",
+          },
+          discovery: {
+            heading: "A whole chorus, reused, not rebuilt.",
+            body: "The secondary dominant you learned there works just as well here — the same tool, a new song.",
+          },
+        },
+      ],
+    },
+    {
+      id: "a-melody-rolled-in-six",
+      index: 4,
+      title: "A Melody, Rolled in Six",
+      steps: [
+        {
+          id: "a-melody-rolled-in-six",
+          concept: {
+            heading: "Your verse needs a melody on top.",
+            body: "Your verse is looping underneath. Play a melody over it, freely, using the safety net notes.",
+          },
+          discovery: {
+            heading: "That melody is part of your song now.",
+            body: "A fourth original melody, over a verse that starts somewhere your first three never did.",
+          },
+        },
+      ],
+    },
+    {
+      id: "a-fourth-sharpened-ending",
+      index: 5,
+      title: "A Sharpened Ending",
+      steps: [
+        {
+          id: "a-fourth-sharpened-ending",
+          concept: {
+            heading: "Every song needs an ending.",
+            body: "Compare landing on C directly to approaching through D and G7 first.",
+          },
+          discovery: {
+            heading: "The secondary dominant makes an ending feel earned, not just stopped.",
+            body: "The same technique from Module 28, now used on purpose, in your own music.",
+          },
+        },
+      ],
+    },
+    {
+      id: "fourth-verse-into-chorus",
+      index: 6,
+      title: "Verse Into Chorus",
+      steps: [
+        {
+          id: "fourth-verse-into-chorus",
+          concept: {
+            heading: "A verse on its own can feel like it's missing something.",
+            body: "Compare looping the verse by itself to letting it move into the chorus.",
+          },
+          discovery: {
+            heading: "That movement is song form.",
+            body: "The searching verse resolves into a chorus with real forward pull — tension, then release.",
+          },
+        },
+      ],
+    },
+    {
+      id: "naming-your-fourth-sound",
+      index: 7,
+      title: "Naming Your Sound",
+      steps: [
+        {
+          id: "naming-your-fourth-sound",
+          concept: {
+            heading: "The same song, played two ways.",
+            body: "Compare a plain arrangement to one rolled in Module 27's 6/8 texture.",
+          },
+          discovery: {
+            heading: "Two techniques, one song.",
+            body: "The rolling feel and the sharpened chords aren't separate tricks anymore — they're just how you play now.",
+          },
+        },
+      ],
+    },
+    {
+      id: "you-wrote-a-fourth-song",
+      index: 8,
+      title: "You Wrote a Fourth Song",
+      steps: [
+        {
+          id: "you-wrote-a-fourth-song",
+          concept: {
+            heading: "Play it start to finish.",
+            body: "Your verse, into your chorus, to a real ending. Play every chord yourself.",
+          },
+          discovery: {
+            heading: "You wrote a fourth song — and it sounds like nothing you've written before.",
+            body: "Two modules' worth of technique, combined into one piece of music that's genuinely yours.",
+          },
+        },
+      ],
+    },
+  ],
+};
+
+export const MODULES: Module[] = [MODULE_1, MODULE_2, MODULE_3, MODULE_4, MODULE_5, MODULE_6, MODULE_7, MODULE_8, MODULE_9, MODULE_10, MODULE_11, MODULE_12, MODULE_13, MODULE_14, MODULE_15, MODULE_16, MODULE_17, MODULE_18, MODULE_19, MODULE_20, MODULE_21, MODULE_22, MODULE_23, MODULE_24, MODULE_25, MODULE_26, MODULE_27, MODULE_28, MODULE_29];
 
 export function getModule(moduleId: string): Module | undefined {
   return MODULES.find((module) => module.id === moduleId);
@@ -4951,9 +5126,9 @@ export function getModule(moduleId: string): Module | undefined {
  * unrecognized moduleId, e.g. onboarding).
  */
 export function getNextModule(moduleId: string): Module | undefined {
-  const module = getModule(moduleId);
-  if (!module) return undefined;
-  return MODULES.find((m) => m.index === module.index + 1);
+  const mod = getModule(moduleId);
+  if (!mod) return undefined;
+  return MODULES.find((m) => m.index === mod.index + 1);
 }
 
 export function getModuleLesson(moduleId: string, lessonId: string) {
@@ -4961,9 +5136,9 @@ export function getModuleLesson(moduleId: string, lessonId: string) {
 }
 
 export function getNextModuleLesson(moduleId: string, lessonId: string) {
-  const module = getModule(moduleId);
-  if (!module) return undefined;
-  const current = module.lessons.find((lesson) => lesson.id === lessonId);
+  const mod = getModule(moduleId);
+  if (!mod) return undefined;
+  const current = mod.lessons.find((lesson) => lesson.id === lessonId);
   if (!current) return undefined;
-  return module.lessons.find((lesson) => lesson.index === current.index + 1);
+  return mod.lessons.find((lesson) => lesson.index === current.index + 1);
 }

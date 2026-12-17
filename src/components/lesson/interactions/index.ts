@@ -227,6 +227,14 @@ import { HearingTheSecondaryDominantInteraction } from "./HearingTheSecondaryDom
 import { ReadingASecondaryDominantInteraction } from "./ReadingASecondaryDominantInteraction";
 import { ASharperEndingForYourSongInteraction } from "./ASharperEndingForYourSongInteraction";
 import { YouCanSharpenAnyCadenceNowInteraction } from "./YouCanSharpenAnyCadenceNowInteraction";
+import { ChoosingYourFourthChordsInteraction } from "./ChoosingYourFourthChordsInteraction";
+import { YourFourthVerseInteraction } from "./YourFourthVerseInteraction";
+import { YourFourthChorusInteraction } from "./YourFourthChorusInteraction";
+import { AMelodyRolledInSixInteraction } from "./AMelodyRolledInSixInteraction";
+import { AFourthSharpenedEndingInteraction } from "./AFourthSharpenedEndingInteraction";
+import { FourthVerseIntoChorusInteraction } from "./FourthVerseIntoChorusInteraction";
+import { NamingYourFourthSoundInteraction } from "./NamingYourFourthSoundInteraction";
+import { YouWroteAFourthSongInteraction } from "./YouWroteAFourthSongInteraction";
 import { SixThatFeelsLikeTwoInteraction } from "./SixThatFeelsLikeTwoInteraction";
 import { ARollingBassPatternInteraction } from "./ARollingBassPatternInteraction";
 import { OwnSongRolledInSixInteraction } from "./OwnSongRolledInSixInteraction";
@@ -508,4 +516,13 @@ export const LESSON_INTERACTIONS: Record<
   "reading-a-secondary-dominant": ReadingASecondaryDominantInteraction,
   "a-sharper-ending-for-your-song": ASharperEndingForYourSongInteraction,
   "you-can-sharpen-any-cadence-now": YouCanSharpenAnyCadenceNowInteraction,
+  // Module 29: Your Fourth Song
+  "choosing-your-fourth-chords": ChoosingYourFourthChordsInteraction,
+  "your-fourth-verse": YourFourthVerseInteraction,
+  "your-fourth-chorus": YourFourthChorusInteraction,
+  "a-melody-rolled-in-six": AMelodyRolledInSixInteraction,
+  "a-fourth-sharpened-ending": AFourthSharpenedEndingInteraction,
+  "fourth-verse-into-chorus": FourthVerseIntoChorusInteraction,
+  "naming-your-fourth-sound": NamingYourFourthSoundInteraction,
+  "you-wrote-a-fourth-song": YouWroteAFourthSongInteraction,
 };

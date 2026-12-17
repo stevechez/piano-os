@@ -2,7 +2,6 @@ import { notFound } from "next/navigation";
 import {
   ONBOARDING_ID,
   ONBOARDING_LESSONS,
-  TOTAL_ONBOARDING_LESSONS,
   getOnboardingLesson,
   getNextOnboardingLesson,
 } from "@/features/curriculum/onboarding";

@@ -13,11 +13,22 @@ import { cn } from "@/lib/utils";
  */
 export function UnlockPanel() {
   const [selected, setSelected] = useState<PlanId>("annual");
+  const [notice, setNotice] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
 
   function handleUnlock() {
-    startTransition(() => {
-      void createCheckoutSession(selected);
+    setNotice(null);
+    startTransition(async () => {
+      try {
+        const result = await createCheckoutSession(selected);
+        if (result?.message) {
+          setNotice(result.message);
+        }
+      } catch {
+        setNotice(
+          "Checkout is temporarily unavailable. Please check back soon — your onboarding progress is saved."
+        );
+      }
     });
   }
 
@@ -61,12 +72,22 @@ export function UnlockPanel() {
         disabled={isPending}
         className="mt-6 w-full rounded-full bg-gold px-7 py-3.5 text-sm font-medium text-gold-foreground transition-transform hover:scale-[1.02] disabled:cursor-not-allowed disabled:opacity-60"
       >
-        {isPending ? "Redirecting to checkout…" : "Unlock PianoOS"}
+        {isPending ? "Checking availability…" : "Unlock PianoOS"}
       </button>
 
-      <p className="mt-4 text-center text-xs text-muted-foreground">
-        Cancel anytime. Secure checkout powered by Stripe.
-      </p>
+      {notice ? (
+        <p
+          role="status"
+          aria-live="polite"
+          className="mt-4 rounded-2xl border border-gold/30 bg-card/50 px-4 py-3 text-center text-sm text-foreground"
+        >
+          {notice}
+        </p>
+      ) : (
+        <p className="mt-4 text-center text-xs text-muted-foreground">
+          Cancel anytime. Secure checkout powered by Stripe.
+        </p>
+      )}
     </div>
   );
 }

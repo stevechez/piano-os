@@ -1,5 +1,6 @@
-import { notFound, redirect } from "next/navigation";
-import { createClient } from "@/lib/supabase/server";
+import { notFound } from "next/navigation";
+import { getSubscriptionAccess } from "@/lib/auth/subscription";
+import { ModuleLockedView } from "@/components/commerce/ModuleLockedView";
 import {
   MODULE_3,
   MODULE_3_ID,
@@ -19,19 +20,24 @@ export default async function Module3LessonPage({
 }) {
   const { lessonId } = await params;
 
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
-  if (!user) {
-    redirect(`/login?redirectTo=/learn/module-3/${lessonId}`);
-  }
-
   const lesson = getModuleLesson(MODULE_3_ID, lessonId);
 
   if (!lesson) {
     notFound();
+  }
+
+  const { isAuthenticated, hasActiveSubscription } = await getSubscriptionAccess();
+
+  if (!hasActiveSubscription) {
+    return (
+      <ModuleLockedView
+        moduleIndex={MODULE_3.index}
+        moduleTitle={MODULE_3.title}
+        lessonTitle={lesson.title}
+        isAuthenticated={isAuthenticated}
+        redirectTo={`/learn/module-3/${lessonId}`}
+      />
+    );
   }
 
   const next = getNextModuleLesson(MODULE_3_ID, lessonId);

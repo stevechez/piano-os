@@ -24,6 +24,8 @@ export const ONBOARDING_LESSONS: Lesson[] = [
     steps: [
       {
         id: "welcome-to-pianoos",
+        // Placeholder YouTube ID for visual layout preview; replace with real teacher clip.
+        teacherVideoId: "aqz-KE-bpKQ",
         concept: {
           heading: "What are we learning?",
           body: "You're about to learn how musicians see music — not as individual keys, but as shapes and patterns.",

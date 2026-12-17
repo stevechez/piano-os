@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { PianoKeyboard } from "@/components/piano/PianoKeyboard";
 import { playChord } from "@/lib/audio/piano-synth";
 import { getChord, getProgression } from "@/lib/music/chords";
@@ -34,6 +34,16 @@ export function PlayProgressionInteraction({
   const [chordIndex, setChordIndex] = useState(0);
   const [playedInChord, setPlayedInChord] = useState<Set<string>>(new Set());
   const [done, setDone] = useState(false);
+  const advanceTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (advanceTimerRef.current !== null) {
+        window.clearTimeout(advanceTimerRef.current);
+        advanceTimerRef.current = null;
+      }
+    };
+  }, []);
 
   const currentChord = chords[chordIndex];
   const lastChord = chords[chords.length - 1];
@@ -55,14 +65,22 @@ export function PlayProgressionInteraction({
       setDone(true);
       onComplete();
     } else {
-      window.setTimeout(() => {
+      if (advanceTimerRef.current !== null) {
+        window.clearTimeout(advanceTimerRef.current);
+      }
+      advanceTimerRef.current = window.setTimeout(() => {
         setChordIndex((i) => i + 1);
         setPlayedInChord(new Set());
+        advanceTimerRef.current = null;
       }, ADVANCE_DELAY_MS);
     }
   };
 
   const handleReplay = () => {
+    if (advanceTimerRef.current !== null) {
+      window.clearTimeout(advanceTimerRef.current);
+      advanceTimerRef.current = null;
+    }
     setChordIndex(0);
     setPlayedInChord(new Set());
     setDone(false);

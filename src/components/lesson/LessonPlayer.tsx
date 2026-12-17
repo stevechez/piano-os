@@ -1,12 +1,19 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
 import { LessonStep } from "./LessonStep";
 import { LESSON_INTERACTIONS } from "./interactions";
-import { useLessonProgress } from "@/features/curriculum/progress";
+import {
+  clearSavedLessonStep,
+  readSavedLessonStep,
+  useLessonProgress,
+  writeSavedLessonStep,
+} from "@/features/curriculum/progress";
 import { saveLessonProgress } from "@/features/curriculum/actions";
 import type { Lesson } from "@/features/curriculum/types";
+
+const subscribeNoop = () => () => {};
 
 export interface LessonPlayerProps {
   lesson: Lesson;
@@ -39,9 +46,25 @@ export function LessonPlayer({
   finalLabel,
 }: LessonPlayerProps) {
   const router = useRouter();
-  const { markComplete } = useLessonProgress(moduleId);
-  const [stepIndex, setStepIndex] = useState(0);
+  const { isComplete, markComplete } = useLessonProgress(moduleId);
+  const alreadyCompleted = isComplete(lesson.id);
+
+  const savedStepIndex = useSyncExternalStore(
+    subscribeNoop,
+    () => readSavedLessonStep(lesson.id, lesson.steps.length),
+    () => 0
+  );
+  const [manualStepIndex, setManualStepIndex] = useState<number | null>(null);
   const [completed, setCompleted] = useState(false);
+
+  const stepIndex =
+    manualStepIndex ?? (alreadyCompleted ? 0 : savedStepIndex);
+
+  useEffect(() => {
+    if (alreadyCompleted) {
+      clearSavedLessonStep(lesson.id);
+    }
+  }, [alreadyCompleted, lesson.id]);
 
   const step = lesson.steps[stepIndex];
   const isLastStepInLesson = stepIndex === lesson.steps.length - 1;
@@ -55,14 +78,22 @@ export function LessonPlayer({
     // Progress is tracked per-lesson (not per-step) — a lesson counts as
     // done once its final step is. Intermediate steps just advance.
     if (isLastStepInLesson) {
+      // Keep the UI on this final step while the user reads Discovery, even
+      // after clearing the saved step and marking the lesson complete.
+      setManualStepIndex(stepIndex);
       markComplete(lesson.id);
+      clearSavedLessonStep(lesson.id);
       void saveLessonProgress(moduleId, lesson.id);
     }
   }
 
   function handleContinue() {
     if (!isLastStepInLesson) {
-      setStepIndex((i) => i + 1);
+      const next = stepIndex + 1;
+      setManualStepIndex(next);
+      if (!alreadyCompleted) {
+        writeSavedLessonStep(lesson.id, next);
+      }
       setCompleted(false);
       return;
     }
@@ -99,7 +130,9 @@ export function LessonPlayer({
       continueLabel={continueLabel}
       onContinue={handleContinue}
     >
-      {Interaction && <Interaction onComplete={handleInteractionComplete} />}
+      {Interaction && (
+        <Interaction key={step.id} onComplete={handleInteractionComplete} />
+      )}
     </LessonStep>
   );
 }

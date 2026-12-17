@@ -38,7 +38,6 @@ export function EarTrainingInteraction({ prompt, rounds, onComplete }: EarTraini
 
   useEffect(() => {
     round.play();
-    setFeedback(null);
     // Only the round should retrigger playback, not every re-render.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [roundIndex]);
@@ -50,6 +49,7 @@ export function EarTrainingInteraction({ prompt, rounds, onComplete }: EarTraini
         if (roundIndex === rounds.length - 1) {
           onComplete();
         } else {
+          setFeedback(null);
           setRoundIndex((i) => i + 1);
         }
       }, 900);
@@ -97,7 +97,7 @@ export function EarTrainingInteraction({ prompt, rounds, onComplete }: EarTraini
         <p className="text-sm text-gold">Not quite — play it again, then take another guess.</p>
       )}
       {feedback === "correct" && (
-        <p className="text-sm text-gold">That's it — you heard it correctly.</p>
+        <p className="text-sm text-gold">That&apos;s it — you heard it correctly.</p>
       )}
     </div>
   );
